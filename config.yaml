@@ -1,0 +1,52 @@
+# Regex patterns for field extraction
+patterns:
+  invoice_number:
+    - 'Invoice\s*#?\s*:?\s*([A-Za-z0-9\-]+)'
+    - 'Invoice\s*Number\s*:?\s*([A-Za-z0-9\-]+)'
+  
+  vendor_name:
+    - 'Company\s*Name\s*:?\s*([A-Za-z0-9\s\.\,]+)'
+    - 'From\s*:?\s*([A-Za-z0-9\s\.\,]+)'
+    - 'Vendor\s*:?\s*([A-Za-z0-9\s\.\,]+)'
+  
+  invoice_date:
+    - 'Date\s*:?\s*(\d{1,2}[-/]\d{1,2}[-/]\d{2,4})'
+    - 'Invoice\s*Date\s*:?\s*(\d{1,2}[-/]\d{1,2}[-/]\d{2,4})'
+  
+  total_amount:
+    - 'Total\s*:?\s*[\$£€]?\s*(\d+[,\.]?\d*)'
+    - 'Amount\s*Due\s*:?\s*[\$£€]?\s*(\d+[,\.]?\d*)'
+    - 'Grand\s*Total\s*:?\s*[\$£€]?\s*(\d+[,\.]?\d*)'
+
+# Field validation rules
+validation:
+  date_formats:
+    - '%d/%m/%Y'
+    - '%m/%d/%Y'
+    - '%Y-%m-%d'
+    - '%d-%m-%Y'
+    - '%m-%d-%Y'
+  
+  currency_formats:
+    - '^\$?\d{1,3}(,\d{3})*(\.\d{2})?$'
+    - '^\$?\d+\.\d{2}$'
+    - '^\d+\.\d{2}$'
+
+# OCR Configuration
+ocr:
+  lang: 'eng'  # Language for Tesseract OCR
+  dpi: 300     # DPI for PDF to Image conversion
+  psm: 3       # Page Segmentation Mode for Tesseract
+  oem: 3       # OCR Engine Mode
+
+# API Configuration
+api:
+  host: '0.0.0.0'
+  port: 5000
+  cors_origins: '*'
+
+# Logging Configuration
+logging:
+  level: 'INFO'
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  date_format: '%Y-%m-%d %H:%M:%S'
